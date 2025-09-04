@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)file:///C:/Users/user/Music/free%20crouse/code.html#home -->
+<html lang="en" data-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio • Siyam Meshak</title>
+  <meta name="description" content="Personal portfolio website for a developer/designer: projects, skills, experience, and contact.">
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./Portfolio • Siyam Meshak_files/css2" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1020;           /* base background */
+      --surface: #12172a;      /* cards/nav */
+      --surface-2: #0f1324;    /* alt cards */
+      --text: #e6e9f2;         /* primary text */
+      --muted: #a7b0c3;        /* secondary text */
+      --brand: #6c7bff;        /* accent color */
+      --brand-2: #4ce1b6;      /* secondary accent */
+      --ring: rgba(108, 123, 255, 0.45);
+      --shadow: 0 20px 50px rgba(0,0,0,.35);
+      --radius-xl: 22px;
+    }
+    [data-theme="light"] {
+      --bg: #f7f8ff;
+      --surface: #ffffff;
+      --surface-2: #f1f4ff;
+      --text: #0f1222;
+      --muted: #3b4261;
+      --brand: #4b5dff;
+      --brand-2: #11b891;
+      --ring: rgba(75,93,255,0.35);
+      --shadow: 0 14px 34px rgba(14,22,53,.12);
+    }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+      background: radial-gradient(1200px 600px at 70% -10%, #243057 0%, transparent 60%), linear-gradient(180deg, var(--bg), #090d1a 65%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* ---- Utilities ---- */
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+    .btn { display:inline-flex; align-items:center; gap:.6rem; padding:.9rem 1.1rem; border-radius: 14px; font-weight: 600; text-decoration:none; border:1px solid transparent; transition: .25s ease; }
+    .btn-primary { background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #0b0f1d; box-shadow: 0 10px 25px rgba(76, 225, 182, .2); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-ghost { background: transparent; border-color: rgba(255,255,255,.12); color: var(--text); }
+    .btn-ghost:hover { background: rgba(255,255,255,.06); }
+    .chip { font-size: .85rem; padding: .4rem .7rem; border-radius: 999px; background: rgba(108,123,255,.15); color: #dfe3ff; border: 1px solid rgba(108,123,255,.25); }
+    .tag { font-size:.78rem; background: rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); padding:.35rem .6rem; border-radius: 999px; color: var(--muted); }
+
+    /* ---- Navbar ---- */
+    header.nav {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px);
+      background: color-mix(in oklab, var(--bg) 80%, transparent);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav__wrap { display:flex; align-items:center; justify-content:space-between; height: 68px; }
+    .brand { display:flex; align-items:center; gap:.7rem; font-weight: 800; letter-spacing:.3px; }
+    .brand__logo { width: 34px; height: 34px; border-radius: 10px; display:grid; place-items:center; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 6px 16px var(--ring); color:#0d1228; font-weight:900; }
+    nav ul { display:flex; gap: 1rem; align-items:center; list-style:none; padding:0; margin:0; }
+    nav a { color: var(--muted); text-decoration:none; padding:.6rem .8rem; border-radius: 10px; }
+    nav a:hover { color: var(--text); background: rgba(255,255,255,.06); }
+    .nav__right { display:flex; align-items:center; gap:.5rem; }
+    .hamburger { display:none; background:none; border:none; color:var(--text); font-size:1.4rem; }
+
+    /* ---- Hero ---- */
+    .hero { padding: 72px 0 32px; position: relative; }
+    .hero__grid { display:grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items:center; }
+    .hero h1 { font-size: clamp(2rem, 4vw + .5rem, 3.4rem); line-height:1.1; margin:.2rem 0 .8rem; }
+    .hero p.lede { color: var(--muted); font-size: clamp(1rem, 1.2vw + .5rem, 1.2rem); }
+    .hero__cta { margin-top: 1.2rem; display:flex; gap:.8rem; flex-wrap:wrap; }
+    .hero__card { background: linear-gradient(180deg, var(--surface), var(--surface-2)); padding: 18px; border-radius: var(--radius-xl); box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,.08); }
+    .hero__img { aspect-ratio: 1/1; border-radius: 20px; overflow:hidden; border:1px solid rgba(255,255,255,.08); }
+
+    /* ---- Sections ---- */
+    section { padding: 64px 0; }
+    .section__head { margin-bottom: 26px; display:flex; align-items:baseline; justify-content:space-between; gap:1rem; }
+    .section__title { font-size: 1.8rem; }
+    .grid { display:grid; gap: 18px; }
+
+    /* ---- About ---- */
+    .about__wrap { display:grid; grid-template-columns: .8fr 1.2fr; gap: 24px; }
+    .about__card { background: var(--surface); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius-xl); padding: 22px; box-shadow: var(--shadow); }
+
+    /* ---- Skills ---- */
+    .skills { grid-template-columns: repeat(4, 1fr); }
+    .skill { background: var(--surface); border:1px solid rgba(255,255,255,.08); border-radius: 16px; padding: 16px; display:flex; align-items:center; gap:.8rem; }
+    .skill b { font-size: .95rem; }
+
+    /* ---- Projects ---- */
+    .projects { grid-template-columns: repeat(3, 1fr); }
+    .card { background: var(--surface); border:1px solid rgba(255,255,255,.08); border-radius: var(--radius-xl); overflow:hidden; box-shadow: var(--shadow); display:flex; flex-direction:column; }
+    .card__media { aspect-ratio: 16/10; background:#0b0f1d; display:block; width:100%; }
+    .card__body { padding: 16px 16px 18px; display:flex; flex-direction:column; gap:.6rem; }
+    .card__title { font-weight: 700; margin:0; }
+    .card__tags { display:flex; gap:.5rem; flex-wrap:wrap; }
+
+    /* ---- Experience ---- */
+    .timeline { position:relative; }
+    .timeline::before { content:""; position:absolute; left: 14px; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, var(--brand), transparent); }
+    .entry { position:relative; margin-left: 40px; padding: 12px 14px 14px; background: var(--surface); border:1px solid rgba(255,255,255,.08); border-radius: 14px; box-shadow: var(--shadow); }
+    .entry::before { content:""; position:absolute; left: -27px; top: 14px; width: 12px; height:12px; background: var(--brand-2); border:2px solid var(--brand); border-radius:50%; box-shadow: 0 0 0 4px rgba(108,123,255,.15); }
+
+    /* ---- Contact ---- */
+    form.contact { display:grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+    .field { display:flex; flex-direction:column; gap:.4rem; }
+    .field label { font-size:.9rem; color:var(--muted); }
+    .field input, .field textarea { background: var(--surface); color: var(--text); border:1px solid rgba(255,255,255,.12); border-radius: 12px; padding: .9rem 1rem; outline:none; }
+    .field textarea { min-height: 140px; resize: vertical; }
+    .col-span-2 { grid-column: span 2; }
+
+    /* ---- Footer ---- */
+    footer { padding: 38px 0 60px; color: var(--muted); }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 920px) {
+      .hero__grid { grid-template-columns: 1fr; }
+      .about__wrap { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: repeat(2, 1fr); }
+      .projects { grid-template-columns: 1fr 1fr; }
+      .nav__menu { display:none; position:absolute; top: 68px; left: 0; right: 0; background: var(--surface); border-bottom:1px solid rgba(255,255,255,.08); padding: .6rem; }
+      .nav__menu.open { display:block; }
+      .hamburger { display:block; }
+    }
+    @media (max-width: 580px) {
+      .skills { grid-template-columns: 1fr; }
+      .projects { grid-template-columns: 1fr; }
+      form.contact { grid-template-columns: 1fr; }
+      .col-span-2 { grid-column: auto; }
+    }
+
+    /* Fancy focus ring */
+    :is(a, button, input, textarea, .card):focus-visible { outline: 2px solid transparent; box-shadow: 0 0 0 4px var(--ring); }
+
+    /* Simple reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(14px); transition: .5s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <!-- ===== NAVBAR ===== -->
+  <header class="nav">
+    <div class="container nav__wrap">
+      <a class="brand" href="file:///C:/Users/user/Music/free%20crouse/code.html#home" aria-label="Site home">
+        <span class="brand__logo" href="324823-3840x2160-desktop-4k-thor-background-image.jpg">Y</span>
+        <span>Siyam Meshak</span>
+      </a>
+      <nav>
+        <ul class="nav__menu" id="navMenu">
+          <li><a href="file:///C:/Users/user/Music/free%20crouse/code.html#projects">Projects</a></li>
+          <li><a href="file:///C:/Users/user/Music/free%20crouse/code.html#about">About</a></li>
+          <li><a href="file:///C:/Users/user/Music/free%20crouse/code.html#skills">Skills</a></li>
+          <li><a href="file:///C:/Users/user/Music/free%20crouse/code.html#experience">Experience</a></li>
+          <li><a href="file:///C:/Users/user/Music/free%20crouse/code.html#contact">Contact</a></li>
+          <li><button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Toggle theme">🌓 Theme</button></li>
+        </ul>
+      </nav>
+      <div class="nav__right">
+        <a class="btn btn-ghost" href="file:///C:/Users/user/Music/free%20crouse/code.html#contact">Hire me</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+      </div>
+    </div> 
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero container" id="home">
+    <div class="hero__grid">
+      <div class="hero__copy reveal visible">
+        <span class="chip">Available for freelance • Remote/On-site</span>
+        <h1>Hi, I’m <span style="color:var(--brand-2)">Siyam Meshak</span> —
+          building delightful web experiences.</h1>
+        <p class="lede">Front‑end developer &amp; learing python DB. I turn complex ideas into simple, beautiful interfaces.</p>
+        <div class="hero__cta">
+          <a class="btn btn-primary" href="file:///C:/Users/user/Music/free%20crouse/code.html#projects">View Projects →</a>
+          <a class="btn btn-ghost" href="file:///C:/Users/user/Music/free%20crouse/code.html#contact">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Featured Projects</h2>
+        <a class="btn btn-ghost" href="file:///C:/Users/user/Music/free%20crouse/code.html#">See all</a>
+      </div>
+      <div class="grid projects">
+        <!-- Project 1 -->
+        <article class="card reveal visible">
+          <img class="card__media" alt="Project screenshot" src="data:image/svg+xml;utf8,&lt;?xml%20version=%271.0%27%20encoding=%27UTF-8%27?%3E%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271600%27%20height=%271000%27%20viewBox=%270%200%201600%201000%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27G%27%20x1=%270%27%20x2=%271%27%3E%3Cstop%20offset=%270%%27%20stop-color=%27%236c7bff%27/%3E%3Cstop%20offset=%27100%%27%20stop-color=%27%234ce1b6%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%271600%27%20height=%271000%27%20fill=%27%230b0f1d%27/%3E%3Crect%20x=%2780%27%20y=%2790%27%20width=%271440%27%20height=%27820%27%20rx=%2722%27%20fill=%27%2312172a%27%20stroke=%27%23253565%27%20stroke-width=%272%27/%3E%3Crect%20x=%27110%27%20y=%27125%27%20width=%27300%27%20height=%2730%27%20rx=%278%27%20fill=%27url(%23G)%27%20opacity=%27.8%27/%3E%3Crect%20x=%27110%27%20y=%27190%27%20width=%27620%27%20height=%2722%27%20rx=%276%27%20fill=%27%23cdd8ff%27%20opacity=%27.6%27/%3E%3Crect%20x=%27110%27%20y=%27230%27%20width=%27520%27%20height=%2722%27%20rx=%276%27%20fill=%27%23cdd8ff%27%20opacity=%27.35%27/%3E%3Crect%20x=%27110%27%20y=%27290%27%20width=%271380%27%20height=%27420%27%20rx=%2714%27%20fill=%27%23161c33%27/%3E%3Cg%20opacity=%27.8%27%3E%3Ccircle%20cx=%27350%27%20cy=%27500%27%20r=%27140%27%20fill=%27url(%23G)%27/%3E%3Crect%20x=%27560%27%20y=%27420%27%20width=%27700%27%20height=%27160%27%20rx=%2716%27%20fill=%27%23202a55%27/%3E%3C/g%3E%3Crect%20x=%27110%27%20y=%27740%27%20width=%27240%27%20height=%2730%27%20rx=%278%27%20fill=%27url(%23G)%27%20opacity=%27.6%27/%3E%3Crect%20x=%27360%27%20y=%27740%27%20width=%27190%27%20height=%2730%27%20rx=%278%27%20fill=%27%23cdd8ff%27%20opacity=%27.35%27/%3E%3C/svg%3E">
+          <div class="card__body">
+            <h3 class="card__title">Neon Commerce</h3>
+            <p>An e‑commerce UI kit with dark/light theming, cart flows, and product browsing interactions.</p>
+            <div class="card__tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+            </div>
+            <div style="margin-top:.6rem; display:flex; gap:.6rem;">
+              <a class="btn btn-ghost" href="file:///C:/Users/user/Music/Neon%20Commerce/code.html#">Live Demo</a>
+              <a class="btn btn-ghost" href="file:///C:/Users/user/Music/Neon%20Commerce/code.html#">Source</a>
+            </div>
+          </div>
+        </article>
+        <!-- Project 2 -->
+        <article class="card reveal visible">
+          <img class="card__media" alt="Dashboard UI" src="data:image/svg+xml;utf8,&lt;?xml%20version=%271.0%27%20encoding=%27UTF-8%27?%3E%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271600%27%20height=%271000%27%20viewBox=%270%200%201600%201000%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27GG%27%20x1=%270%27%20x2=%271%27%3E%3Cstop%20offset=%270%%27%20stop-color=%27%234ce1b6%27/%3E%3Cstop%20offset=%27100%%27%20stop-color=%27%236c7bff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%271600%27%20height=%271000%27%20fill=%27%23101222%27/%3E%3Crect%20x=%2780%27%20y=%2770%27%20width=%271440%27%20height=%27860%27%20rx=%2726%27%20fill=%27%23161c33%27/%3E%3Crect%20x=%27120%27%20y=%27120%27%20width=%27360%27%20height=%27260%27%20rx=%2718%27%20fill=%27url(%23GG)%27%20opacity=%27.6%27/%3E%3Crect%20x=%27520%27%20y=%27120%27%20width=%27960%27%20height=%27260%27%20rx=%2718%27%20fill=%27%23202a55%27/%3E%3Crect%20x=%27120%27%20y=%27420%27%20width=%271360%27%20height=%27160%27%20rx=%2718%27%20fill=%27%23253565%27/%3E%3Crect%20x=%27120%27%20y=%27610%27%20width=%271360%27%20height=%27260%27%20rx=%2718%27%20fill=%27%23202a55%27/%3E%3C/svg%3E">
+          <div class="card__body">
+            <h3 class="card__title">Pulse Dashboard</h3>
+            <p>Analytics dashboard template with charts, cards, and responsive grid layout.</p>
+            <div class="card__tags">
+              <span class="tag">Charts</span><span class="tag">Responsive</span><span class="tag">Dark/Light</span>
+            </div>
+            <div style="margin-top:.6rem; display:flex; gap:.6rem;">
+              <a class="btn btn-ghost" href="file:///C:/Users/user/Music/Pulse%20Dashboard/code.html">Live Demo</a>
+              <a class="btn btn-ghost" href="file:///C:/Users/user/Music/Pulse%20Dashboard/code.html">Source</a>
+            </div>
+          </div>
+        </article>
+        <!-- Project 3 -->
+        <article class="card reveal visible">
+          <img class="card__media" alt="Landing page" src="data:image/svg+xml;utf8,&lt;?xml%20version=%271.0%27%20encoding=%27UTF-8%27?%3E%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%271600%27%20height=%271000%27%20viewBox=%270%200%201600%201000%27%3E%3Cdefs%3E%3ClinearGradient%20id=%27G3%27%20x1=%270%27%20x2=%271%27%3E%3Cstop%20offset=%270%%27%20stop-color=%27%236c7bff%27/%3E%3Cstop%20offset=%27100%%27%20stop-color=%27%23ffb86b%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%271600%27%20height=%271000%27%20fill=%27%230b0f1d%27/%3E%3Crect%20x=%27120%27%20y=%27120%27%20width=%271360%27%20height=%27760%27%20rx=%2728%27%20fill=%27%2312172a%27%20stroke=%27%23253565%27%20stroke-width=%272%27/%3E%3Crect%20x=%27200%27%20y=%27200%27%20width=%27560%27%20height=%2760%27%20rx=%2714%27%20fill=%27url(%23G3)%27/%3E%3Crect%20x=%27200%27%20y=%27300%27%20width=%27900%27%20height=%2720%27%20rx=%278%27%20fill=%27%23cdd8ff%27%20opacity=%27.6%27/%3E%3Crect%20x=%27200%27%20y=%27340%27%20width=%27720%27%20height=%2720%27%20rx=%278%27%20fill=%27%23cdd8ff%27%20opacity=%27.35%27/%3E%3Crect%20x=%27200%27%20y=%27420%27%20width=%271160%27%20height=%27360%27%20rx=%2718%27%20fill=%27%23161c33%27/%3E%3Crect%20x=%27220%27%20y=%27780%27%20width=%27220%27%20height=%2736%27%20rx=%2710%27%20fill=%27url(%23G3)%27%20opacity=%27.7%27/%3E%3C/svg%3E">
+          <div class="card__body">
+            <h3 class="card__title">Aurora Landing</h3>
+            <p>Marketing landing page with hero, feature grid, and newsletter form.</p>
+            <div class="card__tags">
+              <span class="tag">Landing</span><span class="tag">Marketing</span><span class="tag">Animation</span>
+            </div>
+            <div style="margin-top:.6rem; display:flex; gap:.6rem;">
+              <a class="btn btn-ghost" href="file:///C:/Users/user/Music/Aurora%20Landing/index.html#newsletter">Live Demo</a>
+              <a class="btn btn-ghost" href="file:///C:/Users/user/Music/Aurora%20Landing/index.html#newsletter">Source</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">About</h2>
+      </div>
+      <div class="about__wrap">
+        <div class="about__card reveal visible">
+          <h3>Who I am</h3>
+          <p>I’m a front‑end developer with a design mindset. I’ve shipped interfaces for startups and agencies across e‑commerce, analytics, and education. I carrier about developement and ai ml engineer .</p>
+          <p>I’m not a will coder, you’ll find me sketching UI ideas, reading about product strategy, or fiddling with motion design.</p>
+        </div>
+        <div class="about__card reveal visible">
+          <h3>What I do</h3>
+          <ul>
+            <li>HTML – structure of a webpage</li>
+            <li>CSS – styling</li>
+            <li>JavaScript (JS) – interactivity</li>
+            <li>Python Basics</li>
+            <li>Database Fundamentals</li>
+            <li>Python Database Libraries</li>
+            <li>SQL Queries</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Skills</h2>
+      </div>
+      <div class="grid skills">
+        <div class="skill reveal visible"><span>💡</span> <b>HTML5</b> <span style="margin-left:auto; color:var(--muted)">Semantic / SEO</span></div>
+        <div class="skill reveal visible"><span>🎨</span> <b>CSS3</b> <span style="margin-left:auto; color:var(--muted)">Flex / Grid / Anim</span></div>
+        <div class="skill reveal visible"><span>⚙️</span> <b>JavaScript</b> <span style="margin-left:auto; color:var(--muted)">ES6+ / Fetch</span></div>
+        <div class="skill reveal visible"><span>🐍</span> <b>Python Database</b> <span style="margin-left:auto; color:var(--muted)">Components</span></div>
+        <div class="skill reveal visible"><span>🚀</span> <b>Performance</b> <span style="margin-left:auto; color:var(--muted)">CWV</span></div>
+        <div class="skill reveal visible"><span>♿</span> <b>Accessibility</b> <span style="margin-left:auto; color:var(--muted)">WCAG</span></div>
+        <div class="skill reveal visible"><span>🔧</span> <b>Tooling</b> <span style="margin-left:auto; color:var(--muted)">Git / Vite</span></div>
+        <div class="skill reveal visible"><span>☁️</span> <b>Deploy</b> <span style="margin-left:auto; color:var(--muted)">Netlify / Vercel</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Experience</h2>
+      </div>
+      <div class="timeline">
+        <div class="entry reveal visible">
+          <b>Front‑end Engineer • more projects</b>
+          <div class="muted" style="color:var(--muted)">Present</div>
+          <p> "Built and maintained small-scale web projects using HTML, CSS, and JavaScript."</p>
+        </div>
+        <div class="entry reveal visible">
+          <b>Python DataBase</b>
+          <div class="muted" style="color:var(--muted)">Present</div>
+          <p>“Designed and managed databases using Python and SQL, implementing CRUD operations for academic projects.”.</p>
+        </div>
+        <div class="entry reveal visible">
+          <b>Freelance</b>
+          <div class="muted" style="color:var(--muted)">In Future</div>
+          <p>"Provide website developement and database solutions using Python and SQL, including designing schemas, writing optimized queries, and integrating databases into applications. Experienced with CRUD operations, SQLite/MySQL, and ensuring secure data handling for client projects."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Let’s work together</h2>
+      </div>
+      <form class="contact reveal visible" id="contactForm" novalidate="">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required="">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required="">
+        </div>
+        <div class="field col-span-2">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me about your project…" required=""></textarea>
+        </div>
+        <div class="col-span-2" style="display:flex; gap:.6rem; align-items:center; flex-wrap:wrap;">
+          <button class="btn btn-primary" type="submit">Send message</button>
+          <span id="formStatus" style="color:var(--muted)">I’ll reply within 24 hours.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+      <div>© <span id="year">2025</span> Your Name. All rights reserved.</div>
+      <div style="display:flex; gap:.6rem; align-items:center;">
+        <a class="tag" href="https://x.com/home" aria-label="Twitter">Twitter</a>
+        <a class="tag" href="https://github.com/siyamsenju-create" aria-label="GitHub">GitHub</a>
+        <a class="tag" href="https://www.linkedin.com/in/siyam-meshak-14112b346/" aria-label="LinkedIn">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // --- Theme toggle (light/dark) with localStorage ---
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      root.setAttribute('data-theme', savedTheme);
+    } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+      root.setAttribute('data-theme', 'light');
+    }
+    themeToggle?.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // --- Mobile nav ---
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('navMenu');
+    hamburger?.addEventListener('click', () => navMenu.classList.toggle('open'));
+
+    // --- Simple form handler (demo only) ---
+    const form = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name');
+      const email = data.get('email');
+      const message = data.get('message');
+
+      if (!name || !email || !message) {
+        formStatus.textContent = 'Please fill out all fields.';
+        formStatus.style.color = '#ff8585';
+        return;
+      }
+      // Fake send
+      setTimeout(() => {
+        form.reset();
+        formStatus.textContent = 'Thanks! Your message has been sent.';
+        formStatus.style.color = 'var(--brand-2)';
+      }, 500);
+    });
+
+    // --- Reveal on scroll ---
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: .12 });
+    revealEls.forEach((el) => io.observe(el));
+
+    // --- Year in footer ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+
+</body></html>
